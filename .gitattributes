@@ -1,0 +1,8 @@
+# Keep the exact release bytes on every platform, including embedded CSS and fonts.
+* -text
+README.md text eol=lf
+PLAYING.md text eol=lf
+*.png binary
+*.jpg binary
+*.hdr binary
+*.glb binary

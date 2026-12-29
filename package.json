@@ -1,0 +1,24 @@
+{
+  "name": "dustfire",
+  "version": "7.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:relay": "node build.mjs --relay",
+    "build:all": "node build.mjs --all",
+    "test": "node test.mjs && node synctest.mjs && node careertest.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@fontsource/teko": "6.0.0",
+    "@fontsource/vazirmatn": "6.0.1",
+    "peerjs": "1.5.5",
+    "three": "0.174.0",
+    "ws": "8.23.4"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6"
+  }
+}

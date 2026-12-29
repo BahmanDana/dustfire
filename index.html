@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>DUSTFIRE 7 | فرار از پلیس</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a1016">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181c21'/%3E%3Cpath d='M18 10H47L56 21L50 44L38 54H7ZM29 22L24 42H35L40 22Z' fill-rule='evenodd' fill='%23ff7316'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body data-state="home">
+<div id="art"><img src="data:image/png;base64,COVER_ART" alt=""></div>
+<canvas id="scene"></canvas><div id="vignette"></div><canvas id="hud"></canvas>
+<main id="home">
+ <div class="brand" dir="ltr">
+ <svg class="logo" role="img" aria-label="DUSTFIRE" viewBox="0 0 640 129" preserveAspectRatio="none">
+ <g transform="translate(40 0) skewX(-17)" fill-rule="evenodd"><path fill="#f6f7f9" d="M0 0H63L78 15V112L62 128H0ZM30 24V104H45L48 101V27L45 24Z
+ M84 0H114V100L118 104H128L132 100V0H161V113L146 128H99L84 113Z
+ M168 15L183 0H228L243 15V41H214V27L211 24H200L197 27V45L243 72V113L228 128H183L168 113V86H197V101L200 104H211L214 101V84L168 57Z
+ M248 0H324V26H301V128H271V26H248Z"/>
+ <path fill="#ff4e28" d="M330 0H398V26H360V51H393V76H360V128H330Z
+ M404 0H434V128H404Z
+ M441 0H503L518 15V65L505 78L522 128H490L477 81H471V128H441ZM471 24V57H484L488 53V28L484 24Z
+ M526 0H595V25H556V51H589V75H556V103H595V128H526Z"/>
+ </g></svg>
+ <div class="strap"><i></i><span>CITY PURSUIT</span><i></i></div></div>
+ <div id="choices"></div>
+ <button class="launch" data-act="play"><i data-icon="flag"></i><b id="playlabel"></b><i data-icon="rush"></i></button>
+</main>
+<nav id="quick"></nav><button id="profile" data-act="profile"></button>
+<button id="career" data-act="career"></button>
+<section id="garage">
+ <div id="turntable"></div>
+ <div class="garageBox">
+ <div class="heading"><i data-icon="car"></i><span id="garageTitle"></span></div>
+ <div id="playerTabs" class="choice"></div>
+ <div class="carsel" dir="ltr"><button class="icon" data-act="prev"><i data-icon="left"></i></button>
+ <div><h1 id="carname"></h1><span id="carid"></span></div>
+ <button class="icon" data-act="next"><i data-icon="right"></i></button></div>
+ <div id="fleetTabs"></div><div id="fleet" dir="ltr"></div>
+ <div id="stats"></div>
+ <div id="kit"></div><div id="tuner"></div>
+ <div class="rowActions"><button class="launch" data-act="home"><i data-icon="check"></i><b id="equip"></b></button></div>
+ </div>
+</section>
+<div id="tophud" dir="rtl"><button class="icon" data-act="pause"><i data-icon="pause"></i></button><button class="icon" data-act="cam"><i data-icon="cam"></i></button></div>
+<section id="touch"></section>
+<div id="shade" hidden>
+ <section class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="head"><h2 id="modalTitle"></h2><button class="icon" data-act="close"><i data-icon="x"></i></button></div>
+ <div id="content"></div>
+ </section>
+</div>
+<div id="loading" hidden><div class="loader"><i></i><i></i><i></i></div><b id="waitText"></b></div>
+<noscript>Enable JavaScript to play. برای اجرای بازی جاوااسکریپت مرورگر را فعال کنید.</noscript>
+<script>/*CODE*/</script>
+</body></html>

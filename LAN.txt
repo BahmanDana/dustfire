@@ -1,0 +1,35 @@
+﻿DUSTFIRE 7  |  بازی مشترک موبایل و کامپیوتر
+
+بازی با لینک دعوت
+۱. روی هر دو دستگاه نسخهٔ هفتم بازی را در مرورگر به‌روز باز کنید. بازیکنان نسخهٔ ششم نمی‌توانند وارد این اتاق‌ها شوند. روی گوشی بهتر است بازی را افقی اجرا کنید.
+۲. هر نفر وسیله، سلاح و زره خود را انتخاب کند. میزبان حالت چندنفره، نقشه، زمان و آب‌وهوا را تنظیم کند و از «بازیکنان» نوع اتصال را انتخاب کند.
+۳. میزبان «ساخت اتاق خصوصی» را بزند. با «کپی لینک دعوت» یا «اشتراک‌گذاری» لینک را برای دوستان بفرستد. لینک، نوع اتصال و کد اتاق را پر می‌کند. مهمان نامش را بررسی کند و «پیوستن» را بزند. برای ورود دستی، همان نوع اتصال را انتخاب کنید و کد هفت‌حرفی را وارد کنید.
+۴. پس از ورود ۲ تا ۸ نفر، میزبان شروع را بزند. در نبرد تیمی و تصاحب پرچم می‌توان پیش از شروع تیم را عوض کرد. تا پایان مسابقه صفحهٔ میزبان را باز و فعال نگه دارید. با خروج مهمان، کامپیوتر جایش را می‌گیرد. با خروج میزبان اتاق بسته می‌شود.
+
+آنلاین مستقیم
+در میزبانی ایستا که فقط فایل‌های وب را ارائه می‌دهد، از اتصال مستقیم استفاده کنید. هر دو دستگاه به اینترنت و دسترسی به سرویس هماهنگی PeerJS و WebRTC نیاز دارند. اگر شبکه یا اپراتور اتصال مستقیم را محدود می‌کند، با یک شبکهٔ دیگر امتحان کنید یا به سرور مشترک بازی متصل شوید. در اجرای فایل HTML از روی دستگاه فقط کد اتاق را به اشتراک بگذارید.
+
+سرور مشترک روی شبکهٔ محلی
+۱. روی یک رایانه با Node.js نسخهٔ ۲۲ یا جدیدتر بستهٔ شبکه را کامل از حالت فشرده خارج کنید. در ویندوز Start-LAN.cmd و در لینوکس یا مک دستور node relay.cjs را در همان پوشه اجرا کنید. پنجرهٔ سرور باید باز بماند.
+۲. دستگاه‌ها را به یک شبکهٔ خصوصی مورداعتماد وصل کنید. روی همهٔ دستگاه‌ها، حتی رایانهٔ میزبان، نشانی جلوی Other device را با شمارهٔ درگاه باز کنید. نشانی‌های localhost و 127.0.0.1 فقط روی همان دستگاه معتبرند.
+۳. «سرور مشترک» را انتخاب کنید و اتاق بسازید. اگر دستگاه‌ها به یکدیگر دسترسی ندارند، جداسازی کاربران در شبکهٔ مهمان و اجازهٔ دسترسی Node.js به شبکهٔ خصوصی را بررسی کنید. برای توقف سرور Ctrl+C را بزنید.
+
+ذخیرهٔ سرور و دوستان
+این قابلیت‌ها در نسخهٔ سرور مشترک کار می‌کنند. در پروندهٔ راننده، «ذخیرهٔ سرور» را انتخاب کنید و پیشرفت را دستی بفرستید. نام و آمار در جدول همان سرور نمایش داده می‌شوند. کد دوستی را می‌توانید به دوستتان بدهید. کد بازیابی محرمانه است و به پرونده دسترسی می‌دهد. بازیابی، پیشرفت محلی را جایگزین می‌کند. برای اینترنت از HTTPS استفاده کنید. در شبکهٔ محلی معمولی انتقال با HTTP است.
+
+DUSTFIRE 7  |  Phone and PC multiplayer
+
+Use the same release on all devices. Choose your loadout, then select Players and a connection type. The host chooses the mode, map, weather and time, creates a private room and shares the invite link or seven-character code. The link opens a prefilled form. Guests confirm their driver name and tap Join room. For manual entry, select the same transport first. Two to eight players can join. Teams are selectable before the host starts. Keep the host tab active. Departing guests are replaced by bots and the host leaving closes the room.
+
+Direct online runs on a static HTTPS site or from the local HTML edition. The local file can share a code only. Direct play requires reachable PeerJS signaling and WebRTC connectivity. Mobile networks and NAT restrictions may prevent a direct connection. In that case try a different network or use a shared server. Public signaling availability is external to this release.
+
+For LAN, extract the network package together and install Node.js 22+ on the host. Run Start-LAN.cmd on Windows or node relay.cjs on macOS and Linux. Open the full Other device address, including its port, on both devices. A localhost or 127.0.0.1 link only works on that same computer. Select Shared server. Use a trusted network, allow Node.js on the private network and check client isolation if devices cannot connect. Ctrl+C stops the server.
+
+Hosting the optional Node server
+- Run a single relay process per deployment. Rooms and active sessions are in memory.
+- PORT defaults to 8787. DUSTFIRE_HOST defaults to 0.0.0.0. For a proxy on the same machine, bind to 127.0.0.1.
+- The LAN edition serves Dustfire.html and hd/ next to relay.cjs. For the hosted web build set DUSTFIRE_PUBLIC to the dedicated directory containing index.html, manifest.webmanifest and assets/. Directory settings are relative to the relay location unless absolute.
+- Use an HTTPS reverse proxy with WebSocket upgrades and long-lived connections. Set PUBLIC_ORIGIN to the exact external HTTPS origin without a trailing slash or path. Preserve the Host header when possible. Keep the HTTP listener private.
+- At a domain root, omit DUSTFIRE_BASE. For a public URL like https://example.com/games/drive/ that forwards the full path, set DUSTFIRE_BASE=/games/drive and PUBLIC_ORIGIN=https://example.com. If the proxy strips the prefix, leave DUSTFIRE_BASE unset and ensure the public game URL ends in a slash. Forward the room WebSocket and api/drivers under that same prefix.
+- Use a persistent private DUSTFIRE_DATA directory outside the web root. The default is driver-data beside relay.cjs. Back it up privately. Never place server source, secrets, profiles or backup files in a public directory.
+- Optional server profiles, friend lists and standings belong to one deployment. Uploads are manual and include garage and campaign data. Driver names and standings are visible on that server. Only share the public friend ID. Keep the restore code private. Restoring replaces local progress. Standings rely on client-reported stats.

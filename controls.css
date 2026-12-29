@@ -1,0 +1,55 @@
+.panel[data-dialog=controls]{width:min(870px,95vw);padding:clamp(14px,3.8vh,30px)}
+#drivePanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.2vw,34px);line-height:1.55}
+#drivePanel section{min-width:0}
+#drivePanel header{position:static;display:flex;align-items:center;gap:10px;font-size:19px;color:#fff}
+#drivePanel header svg{color:#ff714b;width:27px;height:26px}
+#drivePanel header small{font-size:12px;margin-inline-start:auto;color:#a6b0bd}
+#drivePanel header small[data-live=true]{color:#6dd9c0}
+#drivePanel strong{display:block;color:#b9c9d4;font-size:14px}
+#drivePanel p{color:#a7bac8;font-size:14px;line-height:1.6;margin:11px 0}
+#drivePanel p[data-error=true]{color:#ff9771}
+#drivePanel :is(.drivePower,.driveChoice){display:flex;gap:5px;margin:6px 0 14px}
+#drivePanel button{padding:7px 3px;font-size:15px;min-height:39px;min-width:0;flex:1;background:#ffffff0b;border:1px solid #ffffff20;color:#dce7f1}
+#drivePanel button[aria-pressed=true],#drivePanel #tiltToggle[aria-pressed=false]{background:#e94921;border-color:#ff683b;color:white}
+#drivePanel #tiltToggle[aria-pressed=true]{color:#ff9b80;border-color:#ff724876;background:#ff532b12}
+#drivePanel button:not(:disabled):hover{border-color:#ff8c70;filter:brightness(1.13)}
+#drivePanel button:disabled{opacity:.42;cursor:default}
+#padGauge,#motionGauge{display:flex;gap:15px;align-items:center;height:62px;padding:12px;background:#060c13;border:1px solid #ffffff1f;margin:13px 0}
+#motionGauge{direction:ltr}
+.driveWheel{transform:rotate(calc(var(--tilt,0)*-0.8deg));color:#ff7248;flex:none}
+.driveMeter{position:relative;flex:1;min-width:10px;background:repeating-linear-gradient(90deg,#586574 0 1px,transparent 1px 5%);background-size:100% 7px;background-repeat:no-repeat;background-position:center;border-right:1px solid #586574;height:13px}
+.driveMeter:before{content:'';position:absolute;inset:50% 0 auto;height:1px;background:#58657490}
+.driveMeter:after{content:'';position:absolute;left:50%;top:0;width:1px;height:100%;background:#c9d1da}
+.driveMeter span{position:absolute;height:100%;width:5px;left:calc(50% - var(--tilt,0)*.475%);top:0;transform:translateX(-50%);background:#ff653f;box-shadow:0 0 6px #ff5b34;z-index:1}
+#padGauge>div[id]{position:relative;display:grid;place-items:center;min-width:39px;height:31px;background:#142230;border:1px solid #fff3;border-radius:4px 4px 10px 10px}
+#padGauge>div[id]:before{content:'';position:absolute;bottom:0;left:0;right:0;height:calc(100% * var(--pressure,0));background:#ee4a20;border-radius:inherit}
+#padGauge kbd{position:relative;color:white;font-size:15px;padding:0}
+.driveMap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.driveMap>div{display:flex;align-items:center;gap:6px;padding:6px 0;font-size:13px;border-top:1px solid #fff1;color:#dfebf1}
+.driveMap kbd{color:#ff936d;font:700 14px Barlow,Arial,sans-serif;letter-spacing:0;padding:0}
+#driveNotice{position:fixed;top:max(env(safe-area-inset-top),8vh);left:50%;transform:translateX(-50%);z-index:99;width:max-content;max-width:min(90vw,540px);padding:10px 18px;font-size:14px;color:#f6fafc;text-align:center;line-height:1.5;background:#0a111bf5;border:1px solid #ffffff38;border-inline-start:3px solid #ff623d;box-shadow:0 6px 24px #0005;pointer-events:none}
+#touch #tiltCommand{position:absolute;display:flex;justify-content:center;align-items:center;gap:6px;left:3vw;bottom:calc(6vh + var(--u)*2);width:calc(1vw + var(--u)*2);min-width:67px;height:clamp(33px,calc(.72*var(--u)),45px);border:1px solid #e6f4ff96;border-radius:24px;padding:3px 4px;background:#061019bc;color:white;font-size:clamp(12px,calc(.27*var(--u)),16px);pointer-events:auto}
+#touch #tiltCommand .driveWheel{width:1.37em;height:1.37em;color:inherit}
+#touch #tiltCommand[data-active=yes]{border-color:#ff784f;background:#1f1312d9;padding-bottom:7px}
+#touch #tiltCommand[data-active=yes] .driveWheel{color:#ff784f}
+#tiltCommand .driveMeter{position:absolute;left:15%;bottom:2px;width:70%;height:4px;background-size:100% 3px}
+#tiltCommand[data-active=no] .driveMeter{display:none}
+body.multi #touch #tiltCommand{left:1vw;width:calc(.5vw + var(--u)*2)}
+@media(max-width:720px){
+ #drivePanel{grid-template-columns:1fr;gap:15px}
+ #drivePanel section+section{padding-top:15px;border-top:1px solid #fff2}
+ #drivePanel p{font-size:13px}#drivePanel header{font-size:17px}
+ #drivePanel header small{font-size:11px}
+ #padGauge,#motionGauge{height:47px;margin:10px 0}
+ .driveMap>div{font-size:12px}.driveMap kbd{font-size:12px}
+}
+@media(max-height:520px){
+ #drivePanel p{font-size:12px;margin:7px 0}
+ #drivePanel button{min-height:33px;padding-block:4px;font-size:13px}
+ #drivePanel :is(.drivePower,.driveChoice){margin:4px 0 7px}
+ #padGauge,#motionGauge{height:39px;padding:6px 9px;margin:8px 0}
+ #motionGauge svg{width:24px;height:24px}
+ #drivePanel header{font-size:16px}
+ #driveNotice{top:12px;font-size:12px;padding:7px 12px}
+ .driveMap>div{padding-block:3px}
+}
